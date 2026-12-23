@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Video Studio</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#f4f4f8;--card:#fff;--text:#17171c;--accent:#5b47e0}
+@media(prefers-color-scheme:dark){:root{--bg:#121217;--card:#1e1e26;--text:#f1f1f5;color-scheme:dark}}
+body{margin:0;padding:16px;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif}
+main{max-width:460px;margin:auto}
+section{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px}
+textarea,select,button{box-sizing:border-box;width:100%;font:inherit;border-radius:10px;padding:10px;margin-top:8px}
+textarea,select{border:1px solid #8886;background:var(--card);color:var(--text)}
+button{border:0;background:var(--accent);color:#fff;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h2>3D Video Studio</h2>
+<section>
+<b>1. Rasm tavsifi</b>
+<textarea id="prompt" rows="3" placeholder="Masalan: kosmosdagi mushuk, 3D uslubda"></textarea>
+<b>2. Ovoz matni</b>
+<textarea id="voice" rows="3" placeholder="Videoda o'qiladigan matn"></textarea>
+<button id="go">Video yaratish</button>
+<p id="status" role="status">Sinov versiyasi: AI xizmatlari hali ulanmagan.</p>
+</section>
+<section>
+<b>Tariflar</b>
+<select>
+<option>1 ta video: 1 000 so'm</option>
+<option>12 soat: 3 000 so'm</option>
+<option>1 kun: 5 000 so'm</option>
+<option>1 hafta: 25 000 so'm</option>
+<option>1 oy: 145 000 so'm</option>
+</select>
+</section>
+</main>
+<script>
+window.Telegram?.WebApp?.ready();
+const $ = id => document.getElementById(id);
+$('go').onclick = () => {
+  $('status').textContent = $('prompt').value.trim() && $('voice').value.trim()
+    ? "So'rov tayyor, lekin server hali ulanmagan. Video yaratilmadi."
+    : "Ikkala maydonni ham to'ldiring.";
+};
+</script>
+</body>
+</html>
